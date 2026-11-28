@@ -13,21 +13,21 @@ public final class ExceptionDemo {
         }
         try (Scanner input = new Scanner(System.in)) {
             switch (args[0]) {
-                case "1-int" -> integerDivision();
+                case "1-int" -> DivisionExamples.integerDivision();
                 case "1-double" -> System.out.println(2.0 / 0.0);
                 case "1-catch" -> {
                     try {
-                        integerDivision();
+                        DivisionExamples.integerDivision();
                     } catch (ArithmeticException exception) {
                         System.out.println("Attempted division by zero");
                     }
                 }
-                case "2-raw" -> readAndDivide(input);
-                case "2" -> withSpecificHandlers(input);
-                case "3" -> withGeneralHandler(input);
+                case "2-raw" -> DivisionExamples.readAndDivide(input);
+                case "2" -> DivisionExamples.withSpecificHandlers(input);
+                case "3" -> DivisionExamples.withGeneralHandler(input);
                 case "4" -> {
                     try {
-                        withSpecificHandlers(input);
+                        DivisionExamples.withSpecificHandlers(input);
                     } finally {
                         System.out.println("finally: обработка ввода завершена.");
                     }
@@ -41,47 +41,15 @@ public final class ExceptionDemo {
                 case "6" -> showCallerHandler();
                 case "7-throws" -> {
                     try {
-                        ThrowsDemo.getKey(input);
+                        KeyInput.getKey(input);
                     } catch (InvalidKeyException exception) {
                         System.out.println("main: " + exception.getMessage());
                     }
                 }
-                case "7-catch" -> ThrowsDemo.getKeyWithHandler(input);
-                case "8" -> ThrowsDemo.getKeyWithRetry(input);
+                case "7-catch" -> KeyInput.getKeyWithHandler(input);
+                case "8" -> KeyInput.getKeyWithRetry(input);
                 default -> throw new IllegalArgumentException("Неизвестный режим: " + args[0]);
             }
-        }
-    }
-
-    private static void integerDivision() {
-        // Деление целого на ноль проверяется во время выполнения и вызывает ArithmeticException.
-        int zero = 0;
-        System.out.println(2 / zero);
-    }
-
-    private static void readAndDivide(Scanner input) {
-        System.out.println("Enter an integer");
-        int value = Integer.parseInt(input.next());
-        System.out.println(2 / value);
-    }
-
-    // Разные catch позволяют отличить ошибку формата числа от деления на ноль.
-    private static void withSpecificHandlers(Scanner input) {
-        try {
-            readAndDivide(input);
-        } catch (NumberFormatException exception) {
-            System.out.println("NumberFormatException: введите целое число.");
-        } catch (ArithmeticException exception) {
-            System.out.println("ArithmeticException: деление на ноль.");
-        }
-    }
-
-    // Общий catch получает любой подтип Exception. Его точный класс можно узнать через getClass.
-    private static void withGeneralHandler(Scanner input) {
-        try {
-            readAndDivide(input);
-        } catch (Exception exception) {
-            System.out.println("Exception: " + exception.getClass().getSimpleName());
         }
     }
 

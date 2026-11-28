@@ -21,24 +21,24 @@ public class GraphicsDemo {
                 switch (args[0]) {
                     case "football" -> {
                         frame.setTitle("AC Milan — Real Madrid");
-                        content = new GraphicsExamples.Scoreboard();
+                        content = new Scoreboard();
                     }
                     case "shapes" -> {
                         frame.setTitle("Случайные фигуры");
                         Random random = args.length == 2 ? new Random(Long.parseLong(args[1])) : new Random();
-                        content = new GraphicsExamples.ShapesPanel(random);
+                        content = new ShapesPanel(random);
                     }
                     case "image" -> {
                         if (args.length != 2) {
                             throw new IllegalArgumentException("Укажите путь к изображению.");
                         }
                         frame.setTitle("Просмотр изображения");
-                        content = GraphicsExamples.imagePanel(Path.of(args[1]));
+                        content = Images.imagePanel(Path.of(args[1]));
                     }
                     case "animation" -> {
                         frame.setTitle("Покадровая анимация");
-                        content = new GraphicsExamples.AnimationPanel(
-                                GraphicsExamples.readImage(Path.of("assets", "sprite.png")), 8);
+                        content = new AnimationPanel(
+                                Images.readImage(Path.of("assets", "sprite.png")), 8);
                     }
                     default -> throw new IllegalArgumentException("Неизвестный режим: " + args[0]);
                 }

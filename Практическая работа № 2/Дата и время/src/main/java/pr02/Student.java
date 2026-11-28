@@ -2,6 +2,7 @@ package pr02;
 
 import java.text.DateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 // Класс хранит имя и дату рождения и умеет печатать её в нескольких форматах.
 public class Student {
@@ -15,7 +16,7 @@ public class Student {
     }
 
     public String formatBirthDate(int style) {
-        return DateFormat.getDateInstance(style, Main.RU).format(birthDate);
+        return DateFormat.getDateInstance(style, Locale.forLanguageTag("ru-RU")).format(birthDate);
     }
 
     @Override

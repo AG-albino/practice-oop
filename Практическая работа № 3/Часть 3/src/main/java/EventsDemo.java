@@ -18,21 +18,21 @@ public class EventsDemo {
         switch (mode) {
             case "calculator" -> {
                 frame.setTitle("Калькулятор двух чисел");
-                content = new InteractiveExamples.TwoNumberCalculator();
+                content = new TwoNumberCalculator();
             }
             case "countries" -> {
                 frame.setTitle("Страны");
-                content = new InteractiveExamples.CountryPanel();
+                content = new CountryPanel();
             }
             case "editor" -> {
                 frame.setTitle("Текстовый редактор");
-                InteractiveExamples.Editor editor = new InteractiveExamples.Editor(frame::dispose);
+                Editor editor = new Editor(frame::dispose);
                 frame.setJMenuBar(editor.menus);
                 content = editor;
             }
             case "keypad" -> {
                 frame.setTitle("Калькулятор");
-                content = new InteractiveExamples.KeypadCalculator();
+                content = new KeypadCalculator();
             }
             default -> {
                 System.out.println("Неизвестный режим: " + mode);

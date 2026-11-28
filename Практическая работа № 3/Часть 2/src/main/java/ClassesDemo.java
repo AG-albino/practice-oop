@@ -1,6 +1,5 @@
 import java.util.Date;
 import java.util.Locale;
-import java.util.Random;
 
 // Консольные примеры показывают статические поля, поиск в массиве и замер сортировки.
 public final class ClassesDemo {
@@ -9,12 +8,12 @@ public final class ClassesDemo {
 
     public static void main(String[] args) {
         if (args.length == 1 && args[0].equals("stopwatch")) {
-            showStopwatch();
+            SelectionSortDemo.run();
         } else if (args.length == 1 && args[0].equals("circles")) {
             showCircles();
         } else if (args.length == 0) {
             showCircles();
-            showStopwatch();
+            SelectionSortDemo.run();
         } else {
             System.err.println("Использование: ClassesDemo [circles|stopwatch]");
         }
@@ -55,67 +54,4 @@ public final class ClassesDemo {
         return largest;
     }
 
-    static void showStopwatch() {
-        int[] numbers = new Random(42).ints(100_000).toArray();
-        // Данные уже готовы. Измеряется только время сортировки.
-        StopWatch stopwatch = new StopWatch();
-        selectionSort(numbers);
-        stopwatch.stop();
-
-        for (int i = 1; i < numbers.length; i++) {
-            if (numbers[i - 1] > numbers[i]) {
-                throw new IllegalStateException("Нарушен порядок элементов.");
-            }
-        }
-        System.out.printf("Метод выбора, элементов: %d%n", numbers.length);
-        System.out.println("Массив упорядочен.");
-        System.out.printf("Время сортировки: %d мс%n", stopwatch.getElapsedTime());
-    }
-
-    static void selectionSort(int[] values) {
-        for (int start = 0; start + 1 < values.length; start++) {
-            int min = start;
-            for (int i = start + 1; i < values.length; i++) {
-                if (values[i] < values[min]) {
-                    min = i;
-                }
-            }
-            int first = values[start];
-            values[start] = values[min];
-            values[min] = first;
-        }
-    }
-}
-
-final class C {
-    void method1() {
-        method2();
-    }
-
-    static void method2() {
-        Circle circle = new Circle();
-        System.out.printf(Locale.ROOT, "Площадь круга из примера C: %.2f%n", circle.getArea());
-    }
-}
-
-final class Test {
-    private int count;
-
-    public static void main(String[] args) {
-        Test example = new Test();
-        System.out.println(example.getCount());
-        System.out.println(factorial(5));
-    }
-
-    public int getCount() {
-        return count;
-    }
-
-    public static int factorial(int n) {
-        int result = 1;
-        for (int factor = 1; factor <= n; factor++) {
-            result *= factor;
-        }
-        return result;
-    }
 }

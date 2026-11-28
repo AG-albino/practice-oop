@@ -1,6 +1,7 @@
 import java.math.BigInteger;
 
-class NumberTheory {
+// Проверяем, является ли число простым.
+final class PrimeNumbers {
     private static final int[] BASES = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};
 
     static boolean isPrime(long n) {
@@ -25,29 +26,5 @@ class NumberTheory {
     private static boolean reachesMinusOne(BigInteger value, BigInteger modulus, int steps) {
         return value.equals(modulus.subtract(BigInteger.ONE))
                 || (steps > 1 && reachesMinusOne(value.multiply(value).mod(modulus), modulus, steps - 1));
-    }
-
-    static void printFactors(long n) {
-        if (n < 2) {
-            throw new IllegalArgumentException("Введите n > 1.");
-        }
-        if (isPrime(n)) {
-            System.out.print(n);
-            return;
-        }
-        long divisor = n % 2 == 0 ? 2 : firstDivisor(n, 0, ((long) Math.sqrt(n) - 3) / 2);
-        System.out.print(divisor + " ");
-        printFactors(n / divisor);
-    }
-
-    // Проверяем нечётные делители 3, 5, 7… слева направо. Деление диапазона ограничивает глубину стека.
-    private static long firstDivisor(long n, long left, long right) {
-        if (left == right) {
-            long divisor = 2 * left + 3;
-            return n % divisor == 0 ? divisor : 0;
-        }
-        long middle = (left + right) / 2;
-        long divisor = firstDivisor(n, left, middle);
-        return divisor != 0 ? divisor : firstDivisor(n, middle + 1, right);
     }
 }

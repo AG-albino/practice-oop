@@ -5,24 +5,6 @@ import java.util.List;
 import java.util.Scanner;
 
 public class OnlineStore {
-    private enum Catalogue {
-        BOOKS("Книги", new Product("Алгоритмы", 960), new Product("Основы Java", 1250)),
-        OFFICE("Канцтовары", new Product("Тетрадь", 150), new Product("Ручка", 90));
-
-        final String title;
-        final Product[] products;
-
-        Catalogue(String title, Product... products) {
-            this.title = title;
-            this.products = products;
-        }
-    }
-
-    private record Product(String name, int price) {
-        @Override
-        public String toString() { return name + " — " + price + " руб."; }
-    }
-
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in, "UTF-8");
         System.out.println("Введите логин и пароль:");
